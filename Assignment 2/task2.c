@@ -7,28 +7,17 @@ int cnic;
 int qunatityToAdd;
 int index=0;
 
-struct product {
-    int code;
-    char name[50];
-    int quantity;
-    float price;
-};
+//changing 
 
-struct product inventory[4] ={
-    {1, "Product 1", 50, 100.0},
-    {2, "Product 2", 10, 200.0},
-    {3, "Product 3", 20, 300.0},
-    {4, "Product 4", 8, 150.0}
-};
+int itemCode[4]={1,2,3,4};
+int itemQuantity[4]={50,10,20,8};
+float itemPrice[4]={100.0,200.0,300.0,150.0};
 
-struct cartItem{
-    int code;
-    char name[50];
-    int quantity;
-    float price;
-};
+int cartCode[4];
+int cartQuantity[4];
+float cartPrice[4];
 
-struct cartItem cart[4];
+//inside Function
 int cartCount=0;
 
 float total=0.0;
@@ -52,11 +41,11 @@ void customerInfo(){
 
 void displayInventory(){
     printf("-----------Inventory----------\n");
-    printf("Code \t Name \t      Quantity \t Price\n");
+    printf("Code \tQuantity \t Price\n");
 
     for (int i = 0; i < 4; i++)
     {
-        printf("%d \t %s \t %d \t %.2f\n",inventory[i].code,inventory[i].name,inventory[i].quantity,inventory[i].price);
+        printf("%d \t %d \t         %.2f\n",itemCode[i],itemQuantity[i],itemPrice[i]);
     }
     
 }
@@ -65,7 +54,7 @@ void displayInventory(){
 
 int findProductCode(int productCode){
     for (int i = 0; i < 4; i++){
-        if (inventory[i].code==productCode){
+        if (itemCode[i]==productCode){
             return i;
         }
     }
@@ -81,7 +70,6 @@ void addItem(){
     printf("Enter product no. :");
     scanf("%d",&checkCode);
 
-   //To cont from here // check code of product and quantity then sub it.... 
     index=findProductCode(checkCode);
 
     if (index ==-1){
@@ -92,18 +80,17 @@ void addItem(){
         printf("Enter Quantity to add :");
         scanf("%d",&qunatityToAdd);
         
-        if (inventory[index].quantity<qunatityToAdd){
+        if (itemQuantity[index]<qunatityToAdd){
             printf("Sorry no more quantity\n");
-            printf("Only %d elements are left",inventory[index].quantity);
+            printf("Only %d elements are left",itemQuantity[index]);
             return;
         }
         
-            inventory[index].quantity-=qunatityToAdd;
+            itemQuantity[index]-=qunatityToAdd;
             
-            cart[cartCount].code = inventory[index].code;
-            strcpy(cart[cartCount].name,inventory[index].name);
-            cart[cartCount].quantity=qunatityToAdd;
-            cart[cartCount].price=inventory[index].price;
+            cartCode[cartCount] = itemCode[index];
+            cartQuantity[cartCount]=qunatityToAdd;
+            cartPrice[cartCount]=itemPrice[index];
 
             cartCount++;
         
@@ -111,20 +98,20 @@ void addItem(){
 }
 
 void totalBill(){
-
+    total=0;
     if (cartCount==0){
         printf("Cart is empty"); 
         return;
     }
 
     //print
-    printf(" Name \t        Quantity \t\t Total\n");
+    printf(" Quantity \t Price         \tTotal\n");
     printf("-------------------------------------------\n");
 
     for (int i = 0; i < cartCount; i++){
-        float tootal=cart[i].price*cart[i].quantity; //total in this bill
+        float tootal=cartPrice[i]*cartQuantity[i]; //total in this bill
 
-        printf("%s \t %d x Rs.%.2f =        %.2f\n",cart[i].name,cart[i].quantity,cart[i].price,tootal);
+        printf("%d \t \tRs.%.2f =        %.2f\n",cartQuantity[i],cartPrice[i],tootal);
         total+=tootal;
     }
 
@@ -160,7 +147,7 @@ void totalBill(){
 }
 
 void invoice(){
-
+    total=0;
     if (strlen(userName)==0){
         printf("\nEnter username please!\n");
         return;
@@ -170,13 +157,14 @@ void invoice(){
     printf("User name   : %s\n",userName);
     printf("CNIC        : %d\n\n",cnic);
 
-    printf(" Name \t        Quantity \t\t Total\n");
+    printf(" Quantity \t Price         \tTotal\n");
     printf("-------------------------------------------\n");
 
     for (int i = 0; i < cartCount; i++){
-        float tootal=cart[i].price*cart[i].quantity; //total in this bill
+        float tootal=cartPrice[i]*cartQuantity[i]; //total in this bill
 
-        printf("%s \t %d x Rs.%.2f =        %.2f\n",cart[i].name,cart[i].quantity,cart[i].price,tootal);
+        printf("%d \t \tRs.%.2f =        %.2f\n",cartQuantity[i],cartPrice[i],tootal);
+        total+=tootal;
     }
 
     if(promoFlag){
@@ -192,7 +180,8 @@ void invoice(){
             printf("Discount                    = Rs -%.2f\n",totalDisc);
             printf("Bill After Discount         = Rs %.2f\n",total-totalDisc);
     }
-
+    printf("-------------------------------------------\n");
+   
 }
 
 int main() {
